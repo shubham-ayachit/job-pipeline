@@ -1,0 +1,40 @@
+# Reference copy of config.yaml. config.yaml itself holds no secrets and is
+# safe to commit — this file exists purely as a clean template to diff
+# against or restore from on a fresh clone.
+
+pipeline:
+  timezone: "America/Phoenix"
+
+vault:
+  path: "REPLACE_WITH_PATH_TO_YOUR_OBSIDIAN_VAULT/JobSearch.vault"
+
+match:
+  score_threshold: 70
+
+resume:
+  master_tex_path: "resume/master.tex"
+  compiler: tectonic
+
+contact_discovery:
+  daily_lookup_cap: 15
+  delay_seconds: [45, 180]
+
+followups:
+  application_ghost_days: 21
+  outreach_ghost_days: 10
+
+notify:
+  telegram_chat_id: "REPLACE_WITH_YOUR_TELEGRAM_CHAT_ID"
+
+camofox:
+  base_url: "http://localhost:9377"
+
+secrets_backend: env
+
+llm:
+  calls:
+    jd_parser: { provider: anthropic, model: claude-haiku-4-5-20251001 }
+    scorer: { provider: anthropic, model: claude-haiku-4-5-20251001 }
+    resume_tailor: { provider: anthropic, model: claude-opus-4-8 }
+    message_drafter: { provider: anthropic, model: claude-sonnet-5 }
+  fallback_provider: openai

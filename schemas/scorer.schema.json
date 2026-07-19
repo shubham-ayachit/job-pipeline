@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scorer Output",
+  "type": "object",
+  "required": ["match_score", "match_gaps", "rationale"],
+  "properties": {
+    "match_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "match_gaps": { "type": "array", "items": { "type": "string" } },
+    "rationale": { "type": "string" }
+  },
+  "additionalProperties": false
+}

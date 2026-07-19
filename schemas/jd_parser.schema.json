@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JD Parser Output",
+  "type": "object",
+  "required": ["title", "company", "location", "seniority", "must_haves", "nice_to_haves", "keywords"],
+  "properties": {
+    "title": { "type": "string" },
+    "company": { "type": "string" },
+    "location": { "type": "string" },
+    "seniority": { "type": "string" },
+    "comp_range": { "type": ["string", "null"] },
+    "must_haves": { "type": "array", "items": { "type": "string" } },
+    "nice_to_haves": { "type": "array", "items": { "type": "string" } },
+    "keywords": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

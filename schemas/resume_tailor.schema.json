@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resume Tailor Output",
+  "type": "object",
+  "required": ["bullet_edits", "keyword_insertions"],
+  "properties": {
+    "bullet_edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "original", "revised"],
+        "properties": {
+          "section": { "type": "string" },
+          "original": { "type": "string", "description": "Must match master.tex verbatim." },
+          "revised": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "keyword_insertions": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

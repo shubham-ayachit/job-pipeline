@@ -1,0 +1,42 @@
+% resume/master.tex
+% Master resume — TODO: replace with your real content. resume/tailor.py
+% asks the model to propose exact-text bullet edits against whatever is
+% here, and resume/compile_latex.py refuses to apply an edit whose
+% `original` text isn't found verbatim — so keep bullets as clean,
+% self-contained lines that are easy to match exactly.
+
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE Your Name} \\
+  your.email@example.com \quad | \quad (000) 000-0000 \quad | \quad linkedin.com/in/yourname
+\end{center}
+
+\section*{Experience}
+
+\textbf{Role Title} \hfill Company A \\
+Month Year -- Present
+\begin{itemize}
+  \item TODO: bullet 1
+  \item TODO: bullet 2
+  \item TODO: bullet 3
+\end{itemize}
+
+\textbf{Role Title} \hfill Company B \\
+Month Year -- Month Year
+\begin{itemize}
+  \item TODO: bullet 1
+  \item TODO: bullet 2
+\end{itemize}
+
+\section*{Skills}
+TODO: comma-separated skill list
+
+\section*{Education}
+TODO
+
+\end{document}

@@ -1,0 +1,43 @@
+# Job Search Automation Pipeline — configuration
+# Non-secret settings only. Every tunable value in the pipeline should live
+# here, not hardcoded in a script. Secrets live in .env / Keychain /
+# 1Password — see credentials/resolve.py.
+
+pipeline:
+  timezone: "America/Phoenix"
+
+vault:
+  path: "REPLACE_WITH_PATH_TO_YOUR_OBSIDIAN_VAULT/JobSearch.vault"
+
+match:
+  score_threshold: 70
+
+resume:
+  master_tex_path: "resume/master.tex"
+  compiler: tectonic # tectonic | latexmk
+
+contact_discovery:
+  daily_lookup_cap: 15
+  delay_seconds: [45, 180]
+
+followups:
+  application_ghost_days: 21
+  outreach_ghost_days: 10
+
+notify:
+  telegram_chat_id: "REPLACE_WITH_YOUR_TELEGRAM_CHAT_ID"
+
+camofox:
+  base_url: "http://localhost:9377"
+
+# env | keychain | 1password — can be overridden per-run via the
+# SECRETS_BACKEND environment variable (see credentials/resolve.py).
+secrets_backend: env
+
+llm:
+  calls:
+    jd_parser: { provider: anthropic, model: claude-haiku-4-5-20251001 }
+    scorer: { provider: anthropic, model: claude-haiku-4-5-20251001 }
+    resume_tailor: { provider: anthropic, model: claude-opus-4-8 }
+    message_drafter: { provider: anthropic, model: claude-sonnet-5 }
+  fallback_provider: openai

@@ -1,0 +1,48 @@
+[project]
+name = "job-pipeline"
+version = "0.1.0"
+description = "Personal job search automation pipeline — deterministic, LLM-assisted capture, tailoring, contact discovery, and status tracking."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "openai>=1.50.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "keyring>=25.0",
+    "requests>=2.31",
+    "jsonschema>=4.20",
+    "python-frontmatter>=1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+    "mypy>=1.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "config", "credentials", "llm", "ingest", "parse",
+    "match", "resume", "outreach", "tracking", "notify",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,57 @@
+openapi: 3.1.0
+info:
+  title: Job Pipeline — LLM Call Interface
+  version: "1.0.0"
+  description: >
+    Internal, provider-agnostic contract for every LLM call the pipeline
+    makes. Pipeline stages call this interface only; provider adapters in
+    llm/providers/ implement it against the real Anthropic/OpenAI/etc. APIs.
+    This is a design contract (source of truth for llm/engine.py's
+    behavior), not a server this project runs.
+paths:
+  /llm/complete:
+    post:
+      summary: Run one schema-validated LLM call
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompleteRequest"
+      responses:
+        "200":
+          description: Schema-validated LLM output
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompleteResponse"
+components:
+  schemas:
+    CompleteRequest:
+      type: object
+      required: [call_name, inputs]
+      properties:
+        call_name:
+          type: string
+          enum: [jd_parser, scorer, resume_tailor, message_drafter]
+        inputs:
+          type: object
+          description: >
+            Call-specific input payload (e.g. raw JD text for jd_parser,
+            {master_tex, parsed_jd} for resume_tailor).
+    CompleteResponse:
+      type: object
+      required: [content, model, provider]
+      properties:
+        content:
+          type: object
+          description: Validated against schemas/<call_name>.schema.json
+        model:
+          type: string
+        provider:
+          type: string
+        usage:
+          type: object
+          properties:
+            input_tokens: { type: integer }
+            output_tokens: { type: integer }

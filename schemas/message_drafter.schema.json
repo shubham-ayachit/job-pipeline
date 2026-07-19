@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Message Drafter Output",
+  "type": "object",
+  "required": ["connection_note", "outreach_message", "follow_up_message"],
+  "properties": {
+    "connection_note": { "type": "string", "maxLength": 300 },
+    "outreach_message": { "type": "string" },
+    "follow_up_message": { "type": "string" }
+  },
+  "additionalProperties": false
+}
