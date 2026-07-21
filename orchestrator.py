@@ -10,6 +10,7 @@ from datetime import date
 
 from tracking import followup_scheduler
 from notify import telegram
+from notify import imessage          # ← add this line
 
 # Imported for their side effects / to make the full stage list explicit
 # even before each stage's TODOs are filled in.
@@ -19,6 +20,7 @@ from match import scorer  # noqa: F401
 from resume import ats_check, compile_latex, tailor  # noqa: F401
 from outreach import contact_research_helper, draft_messages  # noqa: F401
 from tracking import vault_sync  # noqa: F401
+from config.load import config
 
 
 def run_daily() -> None:
@@ -52,6 +54,12 @@ def run_daily() -> None:
     # of this placeholder string.
     digest_text = f"Job pipeline run complete for {date.today().isoformat()}. Check your approval queue."
     telegram.send_digest(digest_text)
+    # iMessage notification (macOS only — guarded by config flag)
+    if config.get("notify", {}).get("imessage_enabled", False):
+        try:
+            imessage.send_digest(digest_text)
+        except Exception as exc:                    # never crash the pipeline
+            print(f"[notify] iMessage failed: {exc}")
 
 
 if __name__ == "__main__":

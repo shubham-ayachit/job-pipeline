@@ -25,6 +25,8 @@ followups:
 
 notify:
   telegram_chat_id: "REPLACE_WITH_YOUR_TELEGRAM_CHAT_ID"
+  imessage_recipient: "REPLACE_WITH_PHONE_OR_APPLE_ID"   # e.g. +16025551234 or you@icloud.com
+  imessage_enabled: true   # set false to disable without removing the key
 
 camofox:
   base_url: "http://localhost:9377"
