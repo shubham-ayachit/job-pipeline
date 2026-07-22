@@ -9,9 +9,10 @@ No external Python dependencies needed.
 import subprocess
 
 from config.load import config
+from credentials.resolve import get_secret
 
 # The recipient phone number or Apple ID email configured in config.yaml
-RECIPIENT = config["notify"]["imessage_recipient"]
+RECIPIENT = get_secret(config["notify"]["imessage_recipient_secret"])
 
 
 def send_digest(text: str) -> None:

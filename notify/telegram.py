@@ -12,7 +12,7 @@ from config.load import config
 from credentials.resolve import get_secret
 
 TOKEN = get_secret("TELEGRAM_BOT_TOKEN")
-CHAT_ID = config["notify"]["telegram_chat_id"]
+CHAT_ID = get_secret(config["notify"]["telegram_chat_id_secret"])
 BASE = f"https://api.telegram.org/bot{TOKEN}"
 
 

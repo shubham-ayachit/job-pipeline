@@ -6,14 +6,14 @@ pipeline:
   timezone: "America/Phoenix"
 
 vault:
-  path: "REPLACE_WITH_PATH_TO_YOUR_OBSIDIAN_VAULT/JobSearch.vault"
+  path_secret: "VAULT_PATH"
 
 match:
   score_threshold: 70
 
 resume:
-  master_tex_path: "resume/master.tex"
-  compiler: tectonic
+  master_tex_path_secret: "MASTER_TEX_PATH"
+  compiler: tectonic # tectonic | latexmk
 
 contact_discovery:
   daily_lookup_cap: 15
@@ -24,8 +24,8 @@ followups:
   outreach_ghost_days: 10
 
 notify:
-  telegram_chat_id: "REPLACE_WITH_YOUR_TELEGRAM_CHAT_ID"
-  imessage_recipient: "REPLACE_WITH_PHONE_OR_APPLE_ID"   # e.g. +16025551234 or you@icloud.com
+  telegram_chat_id: "TELEGRAM_CHAT_ID"
+  imessage_recipient: "IMESSAGE_RECIPIENT"   # e.g. +16025551234 or you@icloud.com
   imessage_enabled: true   # set false to disable without removing the key
 
 camofox:

@@ -10,10 +10,12 @@ place.
 from pathlib import Path
 
 from config.load import config
+from credentials.resolve import get_secret
 
+VAULT_PATH = Path(get_secret(config["vault"]["path_secret"])).expanduser().resolve()
 
 def _vault_path() -> Path:
-    return Path(config["vault"]["path"])
+    return VAULT_PATH
 
 
 def write_job_note(job: dict) -> Path:

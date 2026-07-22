@@ -11,6 +11,7 @@ from pathlib import Path
 
 from config.load import config
 
+COMPILER = config["resume"]["compiler"]
 
 def apply_diff(master_tex: str, bullet_edits: list) -> str:
     """
@@ -29,7 +30,7 @@ def apply_diff(master_tex: str, bullet_edits: list) -> str:
 
 def compile_pdf(tex_source: str, output_path: Path) -> Path:
     """Write tex_source to output_path.tex and compile with the configured engine."""
-    compiler = config["resume"]["compiler"]
+    compiler = COMPILER
     tex_path = output_path.with_suffix(".tex")
     tex_path.write_text(tex_source)
 
